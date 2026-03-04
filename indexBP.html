@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Gestión de Cambios Terceros</title>
+  <link rel="stylesheet" href="./stylesBP.css?v=1" />
+</head>
+
+<body class="tcs-shell">
+  <div class="tcs-card">
+
+    <div class="tcs-titlebar">
+      <h1>CHECKLIST CERTIFICACIÓN/IMPLEMENTACIÓN DE CAMBIOS TERCEROS</h1>
+    </div>
+
+    <div class="tcs-notice">
+      <div class="tcs-notice__icon">📌</div>
+      <div class="tcs-notice__text">
+        <strong>IMPORTANTE:</strong> Complete el formulario <strong>en orden consecutivo.</strong>
+        Seleccione el tipo de gestión antes de iniciar.
+      </div>
+    </div>
+
+    <form id="cambiosForm">
+
+      <!-- =========================
+           PANTALLA INICIAL: TIPO DE GESTIÓN
+      ========================== -->
+      <div id="modeGate">
+        <details class="tcs-accordion accordion" open>
+          <summary class="tcs-accordion__summary">
+            <span>SELECCIÓN DE TIPO DE GESTIÓN</span>
+          </summary>
+
+          <div class="tcs-accordion__content accordion__content">
+            <div class="mensaje tcs-warning">
+              ⚠ Seleccione qué va a gestionar para habilitar el formulario.
+            </div>
+
+            <div class="mode-grid" id="modeOptions">
+              <!-- Card 1 -->
+              <button type="button" class="mode-card" data-mode="CERTIFICACION" aria-pressed="false">
+                <div class="mode-card__title">Certificación</div>
+                <div class="mode-card__desc">Se habilitan Secciones: <strong>Revisión de información general del cambio
+                  </strong> y <strong>Certificación de tareas</strong></div>
+              </button>
+
+              <!-- Card 2 -->
+              <button type="button" class="mode-card" data-mode="IMPLEMENTACION" aria-pressed="false">
+                <div class="mode-card__title">Implementación</div>
+                <div class="mode-card__desc">Se habilitan Secciones: <strong>Implementación</strong> y <strong>Post
+                    implementación</strong></div>
+              </button>
+            </div>
+
+            <div class="tcs-actions" style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="index.html" class="tcs-btn tcs-btn--back"
+                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">
+                <span>ATRAS</span>
+              </a>
+
+              <button type="button" id="btnIniciar" class="tcs-btn tcs-btn--send">
+                <span>INICIAR</span>
+              </button>
+
+              <button type="button" id="btnCambiarTipo" class="tcs-btn tcs-btn--back hidden">
+                <span>CAMBIAR TIPO</span>
+              </button>
+            </div>
+
+            <input type="hidden" id="selectedMode" value="">
+          </div>
+        </details>
+      </div>
+
+      <!-- =========================
+           CONTENIDO FORM (OCULTO HASTA ELEGIR)
+      ========================== -->
+      <div id="formWrap" class="hidden">
+
+        <!-- =========================
+              INFORMACIÓN GENERAL 
+        ========================== -->
+        <details class="tcs-accordion accordion" id="sec0Details" open>
+          <summary class="tcs-accordion__summary">
+            <span>1. INFORMACIÓN GENERAL</span>
+          </summary>
+
+          <div class="tcs-accordion__content accordion__content">
+            <div class="form-group">
+              <label>1. Nombres completos (Apellidos y Nombres):</label>
+              <input type="text" name="nombresCompletos" id="nombresCompletos" required>
+            </div>
+
+            <div class="form-group" id="numeroCambioWrap">
+              <label>N° de Control de Cambios:</label>
+              <input type="text" name="numeroCambio" id="numeroCambio" required placeholder="Ej: CHG0123123">
+            </div>
+
+            <div id="q0" class="q-block">
+              <label>
+                <input class="q-check" type="checkbox" name="q0_check">
+                <span>Confirmo que el nombre y número de control de cambio son correctos</span>
+              </label>
+            </div>
+          </div>
+        </details>
+        <!-- =========================
+             FLOJO CERTIFICACIÓN (SECCIONES 1 y 2)
+        ========================== -->
+        <div id="certFlow" class="hidden">
+          <!-- Sección 1 -->
+          <details class="tcs-accordion accordion" id="sec1Details">
+            <summary class="tcs-accordion__summary">
+              <span>2. REVISIÓN DE INFORMACIÓN GENERAL DEL CAMBIO</span>
+            </summary>
+
+            <div class="tcs-accordion__content accordion__content">
+              <div class="mensaje tcs-warning">
+                ⚠ Complete todos los ítems. El formulario se considerará finalizado únicamente cuando todos estén
+                marcados.
+              </div>
+
+              <div id="q1" class="q-block hidden" data-q="1">
+                <label><input class="q-check" type="checkbox" name="q1_check"><span>1. Verificar el entorno del control
+                    de cambios a implementar</span></label>
+              </div>
+
+              <div id="q2" class="q-block hidden" data-q="2">
+                <label><input class="q-check" type="checkbox" name="q2_check"><span>2. Si el cambio es para entorno
+                    Productivo, verificar que tenga un control de cambios de test válido y coherente con
+                    producción</span></label>
+              </div>
+
+              <div id="q3" class="q-block hidden" data-q="3">
+                <label><input class="q-check" type="checkbox" name="q3_check"><span>3. Verificar si el CI corresponde al
+                    entorno elegido en el ambiente del control</span></label>
+              </div>
+
+              <div id="q4" class="q-block hidden" data-q="4">
+                <label><input class="q-check" type="checkbox" name="q4_check"><span>4. Verificar que el proveedor de
+                    servicio del control no sea TCS (si aparece como TCS, no certificar e informar por SN al dueño del
+                    CC)</span></label>
+              </div>
+
+              <div id="q5" class="q-block hidden" data-q="5">
+                <label><input class="q-check" type="checkbox" name="q5_check"><span>5. Verificar que la descripción del
+                    control haga referencia al (los) CI(s) relacionado(s)</span></label>
+              </div>
+
+              <div id="q6" class="q-block hidden" data-q="6">
+                <label><input class="q-check" type="checkbox" name="q6_check"><span>6. Verificar que la fecha de
+                    planificación de inicio/fin del control de cambios sea actual o futura</span></label>
+              </div>
+
+              <div id="q7" class="q-block hidden" data-q="7">
+                <label>
+                  <input class="q-check" type="checkbox" name="q7_check">
+                  <span>
+                    7. Confirmar que el campo "Impacto Evaluado por el Vendedor", tenga la información cruzada con la
+                    matriz
+                    "Componentes críticos BP"
+                  </span>
+                </label>
+
+                <a class="tcs-linkbtn"
+                  href="https://pichincha-my.sharepoint.com/:b:/p/gaerazoo/IQB8KhBr1CXkRJk-hLp4ZZkjASkGVam3bu3_36GeNQdymbQ?e=akahir"
+                  target="_blank" rel="noopener">
+                  📄 Ver matriz "Componentes críticos BP"
+                </a>
+              </div>
+
+              <div id="doneMsgSec1" class="mensaje-success hidden">
+                ✅ Sección completada.
+              </div>
+            </div>
+          </details>
+
+          <!-- Sección 2 -->
+          <div id="sec2Wrap" class="hidden">
+            <details class="tcs-accordion accordion" id="sec2Details">
+              <summary class="tcs-accordion__summary">
+                <span>3. CERTIFICACIÓN DE TAREAS</span>
+              </summary>
+
+              <div class="tcs-accordion__content accordion__content">
+                <div class="mensaje tcs-warning">
+                  ⚠ Complete todos los ítems. El formulario se considerará finalizado únicamente cuando todos estén
+                  marcados.
+                </div>
+
+                <div id="q8" class="q-block hidden" data-q="8">
+                  <label><input class="q-check" type="checkbox" name="q8_check"><span>1. Verificar si las
+                      fechas/horarios de despliegue de actividades/tareas están dentro de la ventana de trabajo del
+                      control de cambios. Si NO, notificar en SN al dueño del CC que está "En corrección" hasta
+                      modificar fechas/horarios.</span></label>
+                </div>
+
+                <div id="q9" class="q-block hidden" data-q="9">
+                  <label><input class="q-check" type="checkbox" name="q9_check"><span>2. Verificar si los tiempos de las
+                      tareas son adecuados <strong>(Implementación + Reinicios + Rollback).</strong> Si no, detallar
+                      razón y notificar
+                      por SN: "En corrección" hasta modificar.</span></label>
+                </div>
+
+                <div id="q10" class="q-block hidden" data-q="10">
+                  <label><input class="q-check" type="checkbox" name="q10_check"><span>3. Verificar que las actividades
+                      de Implementación tienen asignado el grupo resolutor correcto. Caso contrario, notificar por SN:
+                      "En corrección" hasta modificar.</span></label>
+                </div>
+
+                <div id="q11" class="q-block hidden" data-q="11">
+                  <label><input class="q-check" type="checkbox" name="q11_check"><span>4. Verificar si están incluidos
+                      todos los grupos resolutores requeridos para cubrir el alcance. Caso contrario, notificar por SN
+                      para incorporar información faltante.</span></label>
+                </div>
+
+                <div id="doneCertTareas" class="mensaje-success hidden">
+                   ✅ Formulario completado. Haz click en <strong>ENVIAR</strong> y <strong>DESCARGAR PDF</strong> para
+                  finalizar
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- =========================
+             FLOJO IMPLEMENTACIÓN (SECCIONES 3 y 4)
+        ========================== -->
+        <div id="implFlow" class="hidden">
+          <!-- Sección 3 -->
+          <details class="tcs-accordion accordion" id="sec3Details">
+            <summary class="tcs-accordion__summary">
+              <span>2. IMPLEMENTACIÓN</span>
+            </summary>
+
+            <div class="tcs-accordion__content accordion__content">
+              <div class="mensaje tcs-warning">
+                ⚠ Complete todos los ítems. El formulario se considerará finalizado únicamente cuando todos estén
+                marcados.
+              </div>
+
+              <div id="q12" class="q-block hidden" data-q="12">
+                <label><input class="q-check" type="checkbox" name="q12_check"><span>1. Levantar la línea base previa
+                    ejecución del control de cambios <strong>(Considerar además monitoreo Dynatrace sobre CIs a
+                    afectarse)</strong></span></label> 
+              </div>
+
+              <div id="q13" class="q-block hidden" data-q="13">
+                <label><input class="q-check" type="checkbox" name="q13_check"><span>2. Adjuntar al control de cambios
+                    la evidencia de la línea base levantada</span></label>
+              </div>
+
+              <div id="q14" class="q-block hidden" data-q="14">
+                <label><input class="q-check" type="checkbox" name="q14_check"><span>Asegurar que se ejecuten
+                    <strong>ÚNICAMENTE</strong>
+                    las tareas del control de cambios. En caso de existir necesidades/ tareas adicionales no
+                    consideradas, gestionar la aprobación de SMO BP - Control de cambios: Cristina Nejer
+                    <strong>(cnejer@pichincha.com)</strong> o Mario Zegarra
+                    <strong>(mszegarr@pichincha.com)</strong></span></label>
+              </div>
+
+              <div id="doneImpl" class="mensaje-success hidden">
+                ✅ Sección completada.
+              </div>
+            </div>
+          </details>
+
+          <!-- Sección 4 -->
+          <div id="sec4Wrap" class="hidden">
+            <details class="tcs-accordion accordion" id="sec4Details">
+              <summary class="tcs-accordion__summary">
+                <span>3. POST IMPLEMENTACIÓN</span>
+              </summary>
+
+              <div class="tcs-accordion__content accordion__content">
+                <div class="mensaje tcs-warning">
+                  ⚠ Complete todos los ítems. El formulario se considerará finalizado únicamente cuando todos estén
+                  marcados.
+                </div>
+
+                <div id="q15" class="q-block hidden" data-q="15">
+                  <label><input class="q-check" type="checkbox" name="q15_check"><span>1. Confirmar que el estado de
+                      salud de los componentes afectados no se ha visto impactado luego de la ejecución del control de
+                      cambios <strong>(Ej: monitoreo Dynatrace)</strong></span></label>
+                </div>
+
+                <div id="q16" class="q-block hidden" data-q="16">
+                  <label><input class="q-check" type="checkbox" name="q16_check"><span>2. Adjuntar evidencias post
+                      implementación del control de cambios (incluir línea base)</span></label>
+                </div>
+
+                <div id="q17" class="q-block hidden" data-q="17">
+                  <label><input class="q-check" type="checkbox" name="q17_check"><span>3. Asegurar que las tareas estén
+                      cerradas</span></label>
+                </div>
+
+                <div id="donePost" class="mensaje-success hidden">
+                  ✅ Formulario completado. Haz click en <strong>ENVIAR</strong> y <strong>DESCARGAR PDF</strong> para
+                  finalizar
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Botonera inferior -->
+        <div class="tcs-actions">
+          <button type="reset" class="tcs-btn tcs-btn--back" id="btnReset">
+            <span class="tcs-btn__icon">↺</span>
+            <span>ATRAS</span>
+          </button>
+
+          <button type="submit" class="tcs-btn tcs-btn--send">
+            <span>ENVIAR</span>
+          </button>
+
+          <button type="button" class="tcs-btn tcs-btn--send" id="btnPdf">
+            <span>DESCARGAR PDF</span>
+          </button>
+        </div>
+
+      </div>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="./scriptTerceros.js?v=1"></script>
+</body>
+
+</html>
